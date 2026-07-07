@@ -1,0 +1,95 @@
+/* ========================================================
+   KEYFRAME ANIMATIONS
+   ======================================================== */
+
+/* Neon Border Animation */
+@keyframes border-dance {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.neon-border-animate {
+    background: linear-gradient(90deg, #6366f1, #ec4899, #f59e0b, #6366f1);
+    background-size: 300% 300%;
+    animation: border-dance 6s ease infinite;
+}
+
+/* Fade In */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Skeleton Loading Pulse */
+@keyframes skeleton-pulse {
+    0% { background-color: rgba(255, 255, 255, 0.05); }
+    50% { background-color: rgba(255, 255, 255, 0.12); }
+    100% { background-color: rgba(255, 255, 255, 0.05); }
+}
+
+:root.light .skeleton {
+    animation: skeleton-pulse-light 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse-light {
+    0% { background-color: rgba(0, 0, 0, 0.05); }
+    50% { background-color: rgba(0, 0, 0, 0.1); }
+    100% { background-color: rgba(0, 0, 0, 0.05); }
+}
+
+.skeleton {
+    animation: skeleton-pulse 1.5s ease-in-out infinite;
+    border-radius: 8px;
+    height: 100%;
+    width: 100%;
+}
+
+/* Typing Indicator Animation */
+@keyframes typing-bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-4px); }
+}
+
+.dot-indicator {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--text-secondary);
+    animation: typing-bounce 1s infinite ease-in-out;
+}
+
+.dot-indicator:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.dot-indicator:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* Slide Drawer Effects */
+@keyframes slideInLeft {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+.animate-slideInLeft {
+    animation: slideInLeft 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Micro Interactions (Scale) */
+.scale-hover {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.scale-hover:hover {
+    transform: scale(1.03);
+}
+
+.scale-active:active {
+    transform: scale(0.97);
+}

@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketIntel.AI — Enterprise Decision Intelligence Platform</title>
+    
+    <!-- Tailwind CSS (V4) CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Supabase Client CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Project Custom CSS sheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="bg-[#0b0f19] text-slate-100 selection:bg-indigo-500 selection:text-white transition-colors duration-300">
+
+    <!-- ============================================ -->
+    <!-- PROFESSIONAL MARKETING LANDING PAGE VIEW -->
+    <!-- ============================================ -->
+    <section id="landing-page" class="min-h-screen flex flex-col justify-between relative overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-950 via-[#0b0f19] to-[#060913]">
+        <!-- Floating Ambient Gradients -->
+        <div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-indigo-500/10 blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-pink-500/10 blur-[120px] pointer-events-none"></div>
+
+        <!-- Landing Header -->
+        <header class="h-20 max-w-7xl mx-auto w-full px-6 flex items-center justify-between z-10">
+            <div class="flex items-center space-x-3">
+                <div class="bg-gradient-to-tr from-indigo-600 to-pink-500 p-2 rounded-xl text-white shadow-lg shadow-indigo-500/10">
+                    <i class="fa-solid fa-brain text-lg"></i>
+                </div>
+                <span class="text-lg font-black tracking-tight bg-gradient-to-r from-indigo-400 via-pink-400 to-amber-300 bg-clip-text text-transparent">MarketIntel.AI</span>
+            </div>
+            <button onclick="document.getElementById('landing-page').classList.add('hidden'); document.getElementById('auth-overlay').classList.remove('hidden');" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-5 rounded-xl text-xs shadow-lg transition-all scale-hover">
+                Launch Console
+            </button>
+        </header>
+
+        <!-- Landing Hero -->
+        <main class="max-w-7xl mx-auto w-full px-6 py-12 flex-1 flex flex-col lg:flex-row items-center gap-12 z-10">
+            <div class="flex-1 space-y-6 text-left">
+                <span class="bg-indigo-500/10 text-indigo-400 text-[10px] uppercase font-black tracking-widest px-3 py-1 rounded-md border border-indigo-500/20">Next-Gen Decision Core</span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
+                    Autonomous Business <br>
+                    <span class="bg-gradient-to-r from-indigo-400 via-pink-400 to-amber-300 bg-clip-text text-transparent">Intelligence Platform</span>
+                </h1>
+                <p class="text-sm text-slate-400 max-w-xl leading-relaxed">
+                    Connect your transaction ledgers to our real-time synchronization database. Retrieve ChatGPT-style streaming analysis, detect margin degradation anomalies, and run automated cash predictions instantly.
+                </p>
+                <div class="pt-4 flex flex-wrap gap-4">
+                    <button onclick="document.getElementById('landing-page').classList.add('hidden'); document.getElementById('auth-overlay').classList.remove('hidden');" class="bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white font-bold py-3 px-8 rounded-xl text-xs shadow-xl transition-all scale-hover">
+                        Start Operating Free
+                    </button>
+                    <a href="#features-anchor" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 font-bold py-3 px-8 rounded-xl text-xs transition-colors flex items-center gap-2">
+                        Read System Features <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Dashboard Preview Visual Card -->
+            <div class="flex-1 w-full lg:w-auto relative group">
+                <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-indigo-600 via-pink-500 to-amber-400 opacity-20 blur-md group-hover:opacity-30 transition-opacity"></div>
+                <div class="relative bg-slate-950/80 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4">
+                    <div class="flex justify-between items-center border-b border-slate-900 pb-3">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                        </div>
+                        <span class="text-[9px] font-mono text-slate-500 uppercase tracking-widest">Active Workspace Console Preview</span>
+                    </div>
+                    <div class="h-48 bg-slate-900 rounded-2xl flex items-center justify-center relative overflow-hidden">
+                        <i class="fa-solid fa-chart-line text-indigo-500/20 text-7xl absolute"></i>
+                        <div class="z-10 text-center space-y-2">
+                            <h3 class="text-xs font-bold text-slate-200">Gourmet Bistro Analytics Matrix</h3>
+                            <p class="text-[10px] text-slate-500">Processing operations ledger records... Health Score: 85</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Landing Footer -->
+        <footer class="h-16 max-w-7xl mx-auto w-full px-6 flex items-center justify-between text-xs text-slate-600 border-t border-slate-900 z-10">
+            <span>&copy; 2026 MarketIntel.AI. All rights reserved.</span>
+            <div class="space-x-4">
+                <a href="#" class="hover:text-slate-400">Privacy Policy</a>
+                <a href="#" class="hover:text-slate-400">Terms of Use</a>
+            </div>
+        </footer>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SECURE ROLE-BASED AUTHENTICATION OVERLAY -->
+    <!-- ============================================ -->
+    <div id="auth-overlay" class="hidden auth-overlay fixed inset-0 flex items-center justify-center p-4 bg-[#0b0f19]">
+        <!-- 1. LOGIN BLOCK -->
+        <div id="auth-login-section" class="auth-card bg-slate-950/80 backdrop-blur-md p-8 shadow-2xl space-y-6">
+            <div class="text-center space-y-2">
+                <div class="bg-indigo-600/10 text-indigo-400 w-12 h-12 rounded-2xl flex items-center justify-center mx-auto border border-indigo-500/20">
+                    <i class="fa-solid fa-shield-halved text-xl"></i>
+                </div>
+                <h3 class="text-lg font-black text-white">Access Decision Console</h3>
+                <p class="text-xs text-slate-500">Sign in to sync your enterprise variable streams.</p>
+            </div>
+            
+            <form id="form-auth-login" class="space-y-4 text-xs">
+                <div class="space-y-1">
+                    <label class="block text-slate-400 font-semibold">Legal Email Registry</label>
+                    <input id="login-email" type="email" placeholder="owner@bistro.ai" required class="w-full px-4 py-3 rounded-xl border border-slate-800 focus:border-indigo-500 bg-slate-900 text-slate-200">
+                </div>
+                <div class="space-y-1">
+                    <div class="flex justify-between items-center">
+                        <label class="block text-slate-400 font-semibold">Security Password</label>
+                        <button id="auth-switch-to-forgot" type="button" class="text-indigo-400 hover:text-indigo-300">Forgot Code?</button>
+                    </div>
+                    <input id="login-password" type="password" placeholder="••••••••" required class="w-full px-4 py-3 rounded-xl border border-slate-800 focus:border-indigo-500 bg-slate-900 text-slate-200">
+                </div>
+                <div class="flex items-center space-x-2">
+                    <input id="login-remember" type="checkbox" class="rounded accent-indigo-500">
+                    <label for="login-remember" class="text-slate-400">Remember session metrics on this device</label>
+                </div>
+                <button type="submit" class="w-full btn-primary font-bold py-3 rounded-xl scale-active">
+                    Authenticate Session
+                </button>
+            </form>
+            
+            <div class="text-center text-xs text-slate-500">
+                Don't have an enterprise account? <button id="auth-switch-to-register" class="text-indigo-400 hover:text-indigo-300 font-bold">Register Business</button>
+            </div>
+        </div>
+
+        <!-- 2. REGISTER BLOCK -->
+        <div id="auth-register-section" class="hidden auth-card bg-slate-950/80 backdrop-blur-md p-8 shadow-2xl space-y-6">
+            <div class="text-center space-y-2">
+                <div class="bg-indigo-600/10 text-indigo-400 w-12 h-12 rounded-2xl flex items-center justify-center mx-auto border border-indigo-500/20">
+                    <i class="fa-solid fa-building-circle-check text-xl"></i>
+                </div>
+                <h3 class="text-lg font-black text-white">Create Enterprise Node</h3>
+                <p class="text-xs text-slate-500">Setup your localized corporate settings.</p>
+            </div>
+            
+            <form id="form-auth-register" class="space-y-4 text-xs">
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="space-y-1">
+                        <label class="block text-slate-400 font-semibold">Company Entity</label>
+                        <input id="register-biz" type="text" placeholder="Gourmet Bistro" required class="w-full px-4 py-3 rounded-xl border border-slate-800 bg-slate-900 text-slate-200">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block text-slate-400 font-semibold">Owner Legal Name</label>
+                        <input id="register-name" type="text" placeholder="Sarah Jenkins" required class="w-full px-4 py-3 rounded-xl border border-slate-800 bg-slate-900 text-slate-200">
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label class="block text-slate-400 font-semibold">Corporate Email Address</label>
+                    <input id="register-email" type="email" placeholder="owner@bistro.ai" required class="w-full px-4 py-3 rounded-xl border border-slate-800 bg-slate-900 text-slate-200">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="space-y-1">
+                        <label class="block text-slate-400 font-semibold">Choose Password</label>
+                        <input id="register-password" type="password" placeholder="••••••••" required class="w-full px-4 py-3 rounded-xl border border-slate-800 bg-slate-900 text-slate-200">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block text-slate-400 font-semibold">Functional Role</label>
+                        <select id="register-role" class="w-full px-4 py-3 rounded-xl border border-slate-800 bg-slate-900 text-slate-200">
+                            <option value="Owner">Owner (Full Admin Controls)</option>
+                            <option value="Manager">Manager (Operational Control)</option>
+                            <option value="Employee">Employee (Ledger Submissions)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="w-full btn-primary font-bold py-3 rounded-xl scale-active">
+                    Register Business Node
+                </button>
+            </form>
+            
+            <div class="text-center text-xs text-slate-500">
+                Already operating? <button id="auth-switch-to-login" class="text-indigo-400 hover:text-indigo-300 font-bold">Sign In</button>
+            </div>
+        </div>
+
+        <!-- 3. FORGOT PASSWORD -->
+        <div id="auth-forgot-section" class="hidden auth-card bg-slate-950/80 backdrop-blur-md p-8 shadow-2xl space-y-6">
+            <div class="text-center space-y-2">
+                <h3 class="text-lg font-black text-white">Reset Console Passcode</h3>
+                <p class="text-xs text-slate-500">Enter your email registry below to receive key resets.</p>
+            </div>
+            
+            <form id="form-auth-forgot" class="space-y-4 text-xs">
+                <div class="space-y-1">
+                    <label class="block text-slate-400 font-semibold">Registry Email Address</label>
+                    <input id="forgot-email" type="email" placeholder="owner@bistro.ai" required class="w-full px-4 py-3 rounded-xl border border-slate-800 bg-slate-900 text-slate-200">
+                </div>
+                <button type="submit" class="w-full btn-primary font-bold py-3 rounded-xl scale-active">
+                    Dispatch Recovery Code
+                </button>
+            </form>
+            
+            <div class="text-center text-xs text-slate-500">
+                Remember your password? <button id="auth-forgot-to-login" class="text-indigo-400 hover:text-indigo-300 font-bold">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- DYNAMIC CORE PLATFORM DASHBOARD APPLICATION CONTAINER -->
+    <!-- ============================================ -->
+    <div id="app-wrapper" class="hidden app-container">
+        
+        <!-- SIDEBAR NAVIGATION DRAWER -->
+        <aside class="w-64 flex flex-col justify-between shrink-0 sticky top-0 h-screen no-print z-50 transition-all duration-300">
+            <div>
+                <!-- Brand segment -->
+                <div id="sidebar-brand" class="p-5 flex items-center space-x-3 border-b border-slate-900/60 cursor-pointer">
+                    <div class="bg-gradient-to-tr from-indigo-600 via-pink-500 to-amber-400 p-2.5 rounded-xl text-white shadow-lg shadow-indigo-500/20 shrink-0">
+                        <i class="fa-solid fa-brain text-xl"></i>
+                    </div>
+                    <div class="brand-text">
+                        <span class="text-lg font-black bg-gradient-to-r from-indigo-400 via-pink-400 to-amber-300 bg-clip-text text-transparent tracking-tight block">MarketIntel.AI</span>
+                        <span class="block text-[9px] uppercase tracking-widest text-slate-500 font-semibold">Decision Core v3.0</span>
+                    </div>
+                </div>
+
+                <!-- Global search bar -->
+                <div class="px-4 py-3 relative search-container">
+                    <i class="fa-solid fa-magnifying-glass absolute left-7 top-5.5 text-slate-500 text-xs"></i>
+                    <input id="global-search-input" type="text" placeholder="Search metrics, records..." class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-300 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all">
+                    <div id="search-dropdown" class="hidden absolute top-14 left-4 right-4 bg-slate-950 border border-slate-800 rounded-xl shadow-xl p-2 z-50 max-h-48 overflow-y-auto text-xs"></div>
+                </div>
+
+                <!-- Nav list links stacks -->
+                <nav class="px-3 space-y-1 mt-2">
+                    <button id="nav-dashboard" class="nav-button active w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl text-xs font-bold text-indigo-400 bg-indigo-500/10 border-l-4 border-indigo-500">
+                        <i class="fa-solid fa-chart-line w-4"></i><span class="nav-text" data-i18n="nav_dashboard">Dashboard</span>
+                    </button>
+                    <button id="nav-expenses" class="nav-button w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition-all border-l-4 border-transparent">
+                        <i class="fa-solid fa-wallet w-4"></i><span class="nav-text" data-i18n="nav_expenses">Expenses Ledger</span>
+                    </button>
+                    <button id="nav-insights" class="nav-button w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition-all border-l-4 border-transparent">
+                        <i class="fa-solid fa-shield-halved w-4"></i><span class="nav-text" data-i18n="nav_insights">AI Loss Detective</span>
+                    </button>
+                    <button id="nav-advisor" class="nav-button w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition-all border-l-4 border-transparent">
+                        <i class="fa-solid fa-wand-magic-sparkles w-4"></i><span class="nav-text" data-i18n="nav_advisor">Profit Optimizer</span>
+                    </button>
+                    <button id="nav-forecast" class="nav-button w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition-all border-l-4 border-transparent">
+                        <i class="fa-solid fa-arrow-trend-up w-4"></i><span class="nav-text" data-i18n="nav_forecast">Predictive Analytics</span>
+                    </button>
+                    <button id="nav-reports" class="nav-button w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition-all border-l-4 border-transparent">
+                        <i class="fa-solid fa-file-invoice-dollar w-4"></i><span class="nav-text" data-i18n="nav_reports">Strategic Reports</span>
+                    </button>
+                    <button id="nav-profile" class="nav-button w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition-all border-l-4 border-transparent">
+                        <i class="fa-solid fa-building w-4"></i><span class="nav-text" data-i18n="nav_profile">Business Profile</span>
+                    </button>
+                    <button id="nav-settings" class="nav-button w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition-all border-l-4 border-transparent">
+                        <i class="fa-solid fa-sliders w-4"></i><span class="nav-text" data-i18n="nav_settings">Control Matrix</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Profile and bottom triggers -->
+            <div class="p-4 border-t border-slate-900/80 space-y-3">
+                <div class="brand-text">
+                    <label class="block text-[9px] uppercase tracking-wider text-slate-500 font-bold mb-1" data-i18n="language">System Language</label>
+                    <select id="lang-selector" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-slate-300 focus:outline-none">
+                        <option value="en">English</option>
+                        <option value="te">తెలుగు</option>
+                        <option value="hi">हिन्दी</option>
+                        <option value="ta">தமிழ்</option>
+                        <option value="kn">ಕನ್ನಡ</option>
+                        <option value="ml">മലയാളം</option>
+                        <option value="mr">मराठी</option>
+                        <option value="bn">বাংলা</option>
+                        <option value="ur">اردو</option>
+                    </select>
+                </div>
+                <div class="sidebar-profile-details flex items-center justify-between bg-slate-900/60 p-2.5 rounded-xl border border-slate-800/40">
+                    <div class="flex items-center space-x-2 truncate">
+                        <img id="sidebar-avatar" src="" alt="Avatar" class="w-7 h-7 rounded-full border border-slate-700 object-cover">
+                        <div class="truncate">
+                            <span id="sidebar-owner" class="block text-[11px] font-bold text-slate-200 truncate">Sarah Jenkins</span>
+                            <span id="sidebar-biz" class="block text-[9px] text-slate-500 font-medium truncate">Gourmet Bistro</span>
+                        </div>
+                    </div>
+                    <button class="btn-logout-trigger text-slate-500 hover:text-rose-400 transition-colors p-1" title="Logout"><i class="fa-solid fa-power-off text-xs"></i></button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Sidebar overlay backdrop for Mobile layouts -->
+        <div class="sidebar-overlay"></div>
+
+        <!-- MAIN SCROLLABLE CONTENT BODY -->
+        <main class="main-content">
+            <!-- Top bar context header -->
+            <header class="h-16 border-b border-slate-800/60 bg-slate-950/80 backdrop-blur-md px-6 flex items-center justify-between sticky top-0 z-40 no-print">
+                <div class="flex items-center space-x-4">
+                    <button id="mobile-menu-trigger" class="lg:hidden text-slate-400 hover:text-slate-200 transition-colors text-lg p-1"><i class="fa-solid fa-bars"></i></button>
+                    <button id="desktop-sidebar-toggle" class="hidden lg:flex text-slate-400 hover:text-slate-200 transition-colors text-xs border border-slate-800 p-2 rounded-xl bg-slate-900"><i class="fa-solid fa-chevron-left"></i></button>
+                    
+                    <div class="flex items-center bg-slate-900 border border-slate-800 rounded-xl p-1 text-xs font-semibold">
+                        <select id="global-industry-selector" class="bg-slate-950 text-xs font-bold focus:outline-none cursor-pointer p-1 rounded-lg">
+                            <option value="restaurant">🍽️ Restaurant Hub</option>
+                            <option value="retail">🛒 Retail Commerce</option>
+                            <option value="manufacturing">🏭 Heavy Manufacturing</option>
+                            <option value="realestate">🏠 Real Estate Asset</option>
+                            <option value="marketing">🎯 Marketing Agency</option>
+                            <option value="clothing">👕 Clothing Apparel Store</option>
+                            <option value="jobs">💼 Jobs & Placement Funnel</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <span id="user-role-badge" class="text-[9px] uppercase font-bold tracking-widest px-2.5 py-0.5 rounded border border-slate-800 text-slate-400">Guest</span>
+                    
+                    <button id="global-theme-toggle" class="theme-switch-btn text-slate-400 hover:text-slate-200" title="Toggle Light/Dark Theme">
+                        <i class="fa-solid fa-circle-half-stroke text-sm"></i>
+                    </button>
+
+                    <button onclick="document.getElementById('nav-insights').click()" class="relative p-2 text-slate-400 hover:text-slate-200 transition-colors">
+                        <i class="fa-solid fa-bell text-sm"></i>
+                        <span id="alert-counter-badge" class="hidden absolute top-1.5 right-1.5 w-4 h-4 bg-rose-500 text-[9px] font-black text-white rounded-full flex items-center justify-center ring-2 ring-slate-950"></span>
+                    </button>
+                    
+                    <div class="h-4 w-px bg-slate-800"></div>
+                    
+                    <div class="text-right hidden sm:block">
+                        <div class="text-xs font-bold text-slate-300" id="current-date-display">July 5, 2026</div>
+                        <div class="text-[9px] uppercase tracking-wider text-emerald-400 font-bold"><i class="fa-solid fa-circle text-[6px] mr-1"></i>System Realtime</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Workspace containing dynamic panel views injections -->
+            <div id="content-workspace" class="flex-1 p-6 space-y-6 max-w-7xl mx-auto w-full transition-all duration-300">
+                
+                <!-- VIEW 1: EXECUTIVE INTERACTIVE DASHBOARD -->
+                <section id="view-dashboard" class="space-y-6 animate-fadeIn">
+                    <!-- Glassmorphic Executive Hero Banner -->
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl p-0.5 neon-border-animate">
+                        <div class="bg-slate-950 rounded-[22px] p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                            <div class="space-y-2">
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-indigo-500/10 text-indigo-400 text-[10px] uppercase font-black tracking-widest px-3 py-1 rounded-md border border-indigo-500/20" data-i18n="exec_intel">Autonomous Executive Core</span>
+                                    <div class="bg-slate-900 border border-slate-800 p-1 px-2 rounded-lg text-[10px] font-bold text-slate-400 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-filter"></i>
+                                        <select id="timeframe-select" class="bg-slate-950 focus:outline-none text-slate-300 cursor-pointer">
+                                            <option value="today">Today</option>
+                                            <option value="weekly">This Week</option>
+                                            <option value="monthly" selected>This Month</option>
+                                            <option value="yearly">This Fiscal Year</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <h2 class="text-xl md:text-2xl font-black text-white tracking-tight" id="dashboard-hero-title">Orchestrating Business Analytics</h2>
+                                <p id="dashboard-hero-summary" class="text-xs text-slate-400 max-w-3xl leading-relaxed">Processing operational metrics stream...</p>
+                            </div>
+                            
+                            <!-- Health Gauge widget -->
+                            <div class="flex items-center space-x-4 bg-slate-900/60 p-4 rounded-2xl border border-slate-800/80 shrink-0 w-full md:w-auto">
+                                <div class="relative w-16 h-16 flex items-center justify-center">
+                                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                                        <path class="text-slate-800" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <path id="gauge-circle" class="text-indigo-500 transition-all duration-1000 ease-out" stroke-dasharray="0, 100" stroke-width="3" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    </svg>
+                                    <span id="gauge-value" class="absolute text-sm font-black text-white">0</span>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-bold tracking-wider uppercase text-slate-500 block" data-i18n="health_score">Platform Health Score</span>
+                                    <span id="gauge-label" class="text-sm font-black text-emerald-400 block mt-0.5">Computing Metrics...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alerts Banner Grid -->
+                    <div id="dashboard-live-alerts" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+                    <!-- KPIs matrix lists grid -->
+                    <div id="kpi-matrix-grid" class="kpi-grid">
+                        <!-- Dynamic Skeletons pulse loaded on startup -->
+                        <div class="bg-slate-950 border border-slate-900 p-6 rounded-2xl h-24 skeleton"></div>
+                        <div class="bg-slate-950 border border-slate-900 p-6 rounded-2xl h-24 skeleton"></div>
+                        <div class="bg-slate-950 border border-slate-900 p-6 rounded-2xl h-24 skeleton"></div>
+                        <div class="bg-slate-950 border border-slate-900 p-6 rounded-2xl h-24 skeleton"></div>
+                    </div>
+
+                    <!-- Graphs charts grids -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 chart-dual-grid">
+                        <div class="glass-panel p-5 rounded-2xl lg:col-span-2 space-y-4">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h3 class="text-sm font-bold text-slate-200 flex items-center gap-2"><i class="fa-solid fa-chart-area text-indigo-500"></i> <span data-i18n="trend_analysis">Multi-Dimensional Trend Overlays</span></h3>
+                                    <p class="text-[10px] text-slate-500">Overlaying baseline performance histories seamlessly into predictive models.</p>
+                                </div>
+                                <div class="flex items-center space-x-3 text-[10px] bg-slate-900/60 p-1.5 px-3 rounded-xl border border-slate-800">
+                                    <span class="w-2 h-2 rounded-full bg-indigo-500 inline-block"></span><span class="text-slate-400">Actuals</span>
+                                    <span class="w-2 h-2 rounded-full bg-pink-500 inline-block"></span><span class="text-slate-400">Forecast Projections</span>
+                                </div>
+                            </div>
+                            <div class="h-64 relative">
+                                <canvas id="mainTrendChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Pie breakdown distribution -->
+                        <div class="glass-panel p-5 rounded-2xl flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-200 mb-1"><i class="fa-solid fa-chart-pie text-pink-500 mr-2"></i><span data-i18n="expense_weight">Operational Expense Breakdown</span></h3>
+                                <p class="text-[10px] text-slate-500 mb-4">Calculated from the category logging indices.</p>
+                                <div class="h-44 relative flex justify-center items-center">
+                                    <canvas id="expensePieChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="bg-slate-900/60 border border-slate-800 p-3 rounded-xl text-[11px] text-slate-400 flex items-center justify-between mt-4">
+                                <span>Top Overhead Node:</span>
+                                <span id="top-overhead-badge" class="font-bold text-pink-400">Loading Node...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom achievements onboarding tracker grids -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Eco rank and goals gamifications -->
+                        <div class="glass-panel p-5 rounded-2xl space-y-4">
+                            <h3 class="text-sm font-bold text-slate-200"><i class="fa-solid fa-bullseye text-indigo-500 mr-2"></i>Target Goals & Achievements</h3>
+                            <div class="space-y-3 text-xs">
+                                <div class="space-y-1.5">
+                                    <div class="flex justify-between text-[11px]">
+                                        <span class="text-slate-400">Topline Income Target</span>
+                                        <span id="rev-goal-progress-label" class="font-bold text-slate-200">0%</span>
+                                    </div>
+                                    <div class="goal-progress-bar">
+                                        <div id="rev-goal-progress-fill" class="goal-progress-fill" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-1.5">
+                                    <div class="flex justify-between text-[11px]">
+                                        <span class="text-slate-400">Monthly Spending Ceiling</span>
+                                        <span id="exp-goal-progress-label" class="font-bold text-slate-200">0%</span>
+                                    </div>
+                                    <div class="goal-progress-bar">
+                                        <div id="exp-goal-progress-fill" class="goal-progress-fill" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border-t border-slate-900/60 pt-3">
+                                <span class="text-[10px] uppercase tracking-wider text-slate-500 font-bold block mb-2">Platform Unlock Badges</span>
+                                <div id="achievements-box" class="grid grid-cols-1 gap-2"></div>
+                            </div>
+                        </div>
+
+                        <!-- Chatbot Assist interfaces -->
+                        <div class="glass-panel rounded-2xl lg:col-span-2 overflow-hidden flex flex-col justify-between">
+                            <div class="bg-gradient-to-r from-slate-950 to-slate-900 p-4 border-b border-slate-900 flex justify-between items-center">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
+                                    <span class="text-xs font-bold text-slate-200">Contextual Assistant Core Chat</span>
+                                </div>
+                                <button onclick="clearChatHistory()" class="text-slate-500 hover:text-slate-300 text-xs p-1" title="Clear Conversation"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                            
+                            <!-- Messaging box -->
+                            <div id="chat-conversation-vault" class="chat-vault"></div>
+
+                            <!-- Clickable prompt helpers -->
+                            <div class="px-4 py-2 flex flex-wrap gap-2 border-t border-slate-900 bg-slate-950/40">
+                                <span onclick="sendSuggestedPrompt('Why did profit drop this timeframe?')" class="suggested-tag text-[9px] px-2.5 py-1 rounded-md">Why did profit drop?</span>
+                                <span onclick="sendSuggestedPrompt('Where is money wasted in current expenses?')" class="suggested-tag text-[9px] px-2.5 py-1 rounded-md">Where is money wasted?</span>
+                                <span onclick="sendSuggestedPrompt('Suggest cost reduction strategies')" class="suggested-tag text-[9px] px-2.5 py-1 rounded-md">Cost reduction suggestions</span>
+                            </div>
+
+                            <!-- Input action boxes -->
+                            <div class="p-3 bg-slate-950/80 border-t border-slate-900 flex items-center gap-2">
+                                <input id="chat-entry-field" type="text" placeholder="Ask AI: 'Why did profit drop?' or 'Suggest ideas to increase revenue'..." class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-xs focus:outline-none text-slate-200">
+                                <button onclick="triggerVoiceInput()" type="button" title="Speech Input" class="bg-slate-800 hover:bg-slate-700 p-2.5 rounded-xl text-slate-400 hover:text-slate-200 transition-colors shrink-0 text-xs">
+                                    <i class="fa-solid fa-microphone"></i>
+                                </button>
+                                <button id="chat-send-trigger" type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold p-2.5 px-5 rounded-xl text-xs transition-colors shrink-0">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 2: EXPENSE LEDGER SUB-VIEW -->
+                <section id="view-expenses" class="hidden space-y-6 animate-fadeIn">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-900 pb-4">
+                        <div>
+                            <h2 class="text-xl font-black text-white">Operational Expenses Ledger</h2>
+                            <p class="text-xs text-slate-500">Real-time synchronized transactions repository and scanning validation modules.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <label class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 font-bold py-2.5 px-4 rounded-xl text-xs transition-all flex items-center gap-2 cursor-pointer scale-hover">
+                                <i class="fa-solid fa-camera text-indigo-400"></i> <span>OCR Receipt Scanner</span>
+                                <input id="ocr-file-upload" type="file" accept="image/*" class="hidden">
+                            </label>
+                            <button onclick="openAddExpenseModal()" class="btn-primary font-bold py-2.5 px-4 rounded-xl text-xs flex items-center gap-2 scale-hover">
+                                <i class="fa-solid fa-plus"></i> Add New Record
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filters toolbar -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-slate-950 p-4 rounded-2xl border border-slate-900">
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-wider mb-1">Search Keywords</label>
+                            <input id="exp-search" type="text" placeholder="Search title or tags..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-wider mb-1">Category Classification</label>
+                            <select id="exp-filter-category" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200">
+                                <option value="ALL">All Categories</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-wider mb-1">Date Parameter Scope</label>
+                            <select id="exp-filter-date" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200">
+                                <option value="ALL">All Historical Records</option>
+                                <option value="today">Recorded Today</option>
+                                <option value="30days">Recorded Past 30 Days</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end justify-end space-x-2">
+                            <button onclick="exportExpensesData('csv')" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 font-bold p-2 px-4 rounded-xl text-xs transition-colors" title="Export CSV Sheet"><i class="fa-solid fa-file-csv mr-1"></i> CSV</button>
+                            <button onclick="exportExpensesData('excel')" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 font-bold p-2 px-4 rounded-xl text-xs transition-colors" title="Export Excel Sheet"><i class="fa-solid fa-file-excel mr-1"></i> Excel</button>
+                        </div>
+                    </div>
+
+                    <!-- Statistics aggregates displays -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-slate-950 border border-slate-800 p-4 rounded-2xl">
+                            <span class="text-[9px] font-bold text-slate-500 uppercase tracking-wider block">Today's Total</span>
+                            <div id="calc-exp-today" class="text-base font-black text-slate-200 mt-1">₹0</div>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 p-4 rounded-2xl">
+                            <span class="text-[9px] font-bold text-slate-500 uppercase tracking-wider block">Weekly Aggregate</span>
+                            <div id="calc-exp-weekly" class="text-base font-black text-slate-200 mt-1">₹0</div>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 p-4 rounded-2xl">
+                            <span class="text-[9px] font-bold text-slate-500 uppercase tracking-wider block">Monthly Compound</span>
+                            <div id="calc-exp-monthly" class="text-base font-black text-slate-200 mt-1">₹0</div>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 p-4 rounded-2xl">
+                            <span class="text-[9px] font-bold text-slate-500 uppercase tracking-wider block">Annual Baseline Projection</span>
+                            <div id="calc-exp-yearly" class="text-base font-black text-slate-200 mt-1">₹0</div>
+                        </div>
+                    </div>
+
+                    <!-- Ledger Table Grid -->
+                    <div class="glass-panel rounded-2xl overflow-hidden shadow-xl">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-slate-900 border-b border-slate-800 text-slate-400 font-bold uppercase tracking-wider">
+                                    <tr>
+                                        <th class="p-4">Merchant / Item Description</th>
+                                        <th class="p-4">Category Map</th>
+                                        <th class="p-4">Effective Date</th>
+                                        <th class="p-4">Amount</th>
+                                        <th class="p-4 text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="expense-table-rows" class="divide-y divide-slate-900 text-slate-300">
+                                    <!-- Dynamic rows loaded from javascript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 3: AI LOSS DETECTIVE DIAGNOSTICS -->
+                <section id="view-insights" class="hidden space-y-6 animate-fadeIn">
+                    <div>
+                        <h2 class="text-xl font-black text-white">AI Loss Detective Environment</h2>
+                        <p class="text-xs text-slate-500">Autonomous diagnostics tracing highlighting margin degradation patterns immediately.</p>
+                    </div>
+                    <div id="loss-detective-output-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Diagnostic cards injected dynamically -->
+                    </div>
+                </section>
+
+                <!-- VIEW 4: PROFIT OPTIMIZER RECOMMENDATIONS -->
+                <section id="view-advisor" class="hidden space-y-6 animate-fadeIn">
+                    <div>
+                        <h2 class="text-xl font-black text-white">Autonomous Profit Optimizer Matrix</h2>
+                        <p class="text-xs text-slate-500">Dynamic system models adjusting variables based on actual ledger inputs.</p>
+                    </div>
+                    <div id="profit-advisor-output-stack" class="space-y-3">
+                        <!-- Recommendations entries stacked -->
+                    </div>
+                </section>
+
+                <!-- VIEW 5: PREDICTIVE CASH FLOW ANALYTICS -->
+                <section id="view-forecast" class="hidden space-y-6 animate-fadeIn">
+                    <div>
+                        <h2 class="text-xl font-black text-white">AI Expense Predictor & Cash Flow Engine</h2>
+                        <p class="text-xs text-slate-500">Probabilistic forecasting mapping out standard cash vectors.</p>
+                    </div>
+                    
+                    <!-- Projections panels -->
+                    <div id="predictive-forecast-panel" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+                    <!-- Goals configuration Form card -->
+                    <div class="glass-panel p-6 rounded-2xl max-w-xl space-y-4">
+                        <h3 class="text-sm font-bold text-slate-200 border-b border-slate-900 pb-2"><i class="fa-solid fa-bullseye text-indigo-500 mr-2"></i>Configure Target Performance Models</h3>
+                        <form id="form-goals-matrix" class="space-y-4 text-xs">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="space-y-1">
+                                    <label class="block text-slate-400">Target Monthly Inflows (Revenue Goal)</label>
+                                    <input id="form-goal-revenue" type="number" required class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-slate-200">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="block text-slate-400">Ceiling Monthly Outflows (Expense Budget)</label>
+                                    <input id="form-goal-expense" type="number" required class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-slate-200">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary font-bold py-2.5 px-6 rounded-xl scale-hover">
+                                Save Target Metrics
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- VIEW 6: STRATEGIC REPORTS GENERATOR -->
+                <section id="view-reports" class="hidden space-y-6 animate-fadeIn">
+                    <div class="flex justify-between items-center border-b border-slate-900 pb-4">
+                        <div>
+                            <h2 class="text-xl font-black text-white">Strategic Report Compilation</h2>
+                            <p class="text-xs text-slate-500">Compile single-pane audit documentation for business review structures.</p>
+                        </div>
+                        <button onclick="window.print()" class="btn-primary font-bold py-2.5 px-5 rounded-xl text-xs flex items-center gap-2 scale-hover">
+                            <i class="fa-solid fa-print"></i> <span>Print / Save PDF</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Customization Checkboxes -->
+                        <div class="glass-panel p-5 rounded-2xl h-fit space-y-4">
+                            <h3 class="text-xs font-bold text-slate-200 uppercase tracking-widest">Report Customizer</h3>
+                            <div class="space-y-2 text-xs">
+                                <label class="flex items-center space-x-2 p-1 cursor-pointer"><input id="report-opt-revenue" type="checkbox" checked class="rounded accent-indigo-500"> <span>Include Revenue Summaries</span></label>
+                                <label class="flex items-center space-x-2 p-1 cursor-pointer"><input id="report-opt-expenses" type="checkbox" checked class="rounded accent-indigo-500"> <span>Include Expense Ledger Table</span></label>
+                                <label class="flex items-center space-x-2 p-1 cursor-pointer"><input id="report-opt-ai" type="checkbox" checked class="rounded accent-indigo-500"> <span>Include AI Core Diagnostics</span></label>
+                            </div>
+                            <button onclick="window.App.synchronizeStateEngine()" class="w-full btn-secondary text-xs font-bold py-2.5 rounded-xl transition-all">
+                                Refresh Audit Compilation
+                            </button>
+                        </div>
+
+                        <!-- Compilation Preview Area -->
+                        <div id="reports-preview-box" class="lg:col-span-2">
+                            <!-- Report structured template loaded programmatically -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 7: BUSINESS PROFILE WORKSPACE -->
+                <section id="view-profile" class="hidden space-y-6 animate-fadeIn">
+                    <div>
+                        <h2 class="text-xl font-black text-white">Business Configuration Profile</h2>
+                        <p class="text-xs text-slate-500">Manage owner profiles and business metadata variables.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="glass-panel p-6 rounded-2xl space-y-4">
+                            <h3 class="text-xs font-bold text-slate-200 uppercase tracking-widest border-b border-slate-900 pb-2">Profile Avatar</h3>
+                            <div class="flex flex-col items-center space-y-3">
+                                <img id="profile-avatar-display" src="" alt="Avatar" class="w-24 h-24 rounded-2xl border border-slate-700 object-cover shadow-lg">
+                                <label class="btn-secondary text-[11px] font-bold py-2 px-4 rounded-xl cursor-pointer">
+                                    Upload Image File
+                                    <input id="avatar-file-upload" type="file" accept="image/*" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel p-6 rounded-2xl md:col-span-2 space-y-4">
+                            <h3 class="text-xs font-bold text-slate-200 uppercase tracking-widest border-b border-slate-900 pb-2">Demographic Variables</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                                <div>
+                                    <label class="block text-slate-500 mb-1">Company Entity Name</label>
+                                    <input id="profile-biz-name" type="text" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-slate-200">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-500 mb-1">Owner Legal Name</label>
+                                    <input id="profile-owner-name" type="text" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-slate-200">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-500 mb-1">Corporate Email Address</label>
+                                    <input id="profile-email" type="email" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-slate-200">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-500 mb-1">Operational Phone Routing</label>
+                                    <input id="profile-phone" type="text" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-slate-200">
+                                </div>
+                            </div>
+
+                            <!-- Credentials change -->
+                            <div class="border-t border-slate-900/60 pt-4 mt-2">
+                                <h4 class="text-xs font-bold text-slate-200 mb-2">Change Console Passcode</h4>
+                                <form id="form-change-password" class="flex items-end gap-3 text-xs">
+                                    <div class="flex-1 space-y-1">
+                                        <label class="block text-slate-500">Insert New Password</label>
+                                        <input id="profile-new-password" type="password" placeholder="••••••••" required class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-slate-200">
+                                    </div>
+                                    <button type="submit" class="btn-primary font-bold py-2 px-5 rounded-xl transition-all">
+                                        Update Password
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 8: CONTROL SETTINGS MATRIX -->
+                <section id="view-settings" class="hidden space-y-6 animate-fadeIn">
+                    <div>
+                        <h2 class="text-xl font-black text-white">System Variable Control Matrix</h2>
+                        <p class="text-xs text-slate-500">Configure global currency tracking systems and telemetry endpoints.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Left configs form -->
+                        <div class="glass-panel p-6 rounded-2xl md:col-span-2 space-y-6">
+                            <form id="form-settings-matrix" class="space-y-6 text-xs">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="space-y-1">
+                                        <label class="block text-slate-400 font-bold">Base Valuation Currency</label>
+                                        <select id="settings-currency" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-slate-200 focus:outline-none">
+                                            <option value="INR">INR (₹) — Indian Rupee Preference</option>
+                                            <option value="USD">USD ($) — Global Standard Pricing</option>
+                                        </select>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="block text-slate-400 font-bold">Google Gemini API Key (Optional)</label>
+                                        <input id="settings-gemini-key" type="password" placeholder="AI Studio Key for live requests" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-slate-200">
+                                    </div>
+                                </div>
+
+                                <div class="border-t border-slate-900 pt-4 space-y-3">
+                                    <h4 class="text-xs font-bold text-slate-200 uppercase tracking-widest">Supabase Cloud Database Link (Optional)</h4>
+                                    <p class="text-[10px] text-slate-500 leading-normal">Provide credentials to sync your data arrays with Supabase real-time cloud structures. Leaving these blank preserves simulated LocalStorage sessions.</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div class="space-y-1">
+                                            <label class="block text-slate-400">Project Endpoint URL</label>
+                                            <input id="settings-supabase-url" type="text" placeholder="https://xxxx.supabase.co" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-slate-200">
+                                        </div>
+                                        <div class="space-y-1">
+                                            <label class="block text-slate-400">Project Anon Key</label>
+                                            <input id="settings-supabase-key" type="password" placeholder="Anon Client Key" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2.5 text-slate-200">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="border-t border-slate-900 pt-4 space-y-2">
+                                    <label class="block text-slate-400 font-bold">Automated Integrations</label>
+                                    <label class="flex items-center space-x-2 p-1 cursor-pointer"><input id="settings-whatsapp" type="checkbox" checked class="accent-indigo-500"> <span>Enable Automated Daily WhatsApp Digest Compilations</span></label>
+                                    <label class="flex items-center space-x-2 p-1 cursor-pointer"><input id="settings-overbudget" type="checkbox" checked class="accent-indigo-500"> <span>Enable Smart Pipeline Over-Budget Safety Emails</span></label>
+                                </div>
+
+                                <button id="settings-save-btn" type="submit" class="btn-primary font-bold py-2.5 px-6 rounded-xl scale-hover">
+                                    Save Config Matrix
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Right backups details -->
+                        <div class="space-y-6">
+                            <div class="glass-panel p-6 rounded-2xl space-y-4">
+                                <h3 class="text-xs font-bold text-slate-200 uppercase tracking-widest border-b border-slate-900 pb-2">Recent System Activity</h3>
+                                <div id="recent-activity-list" class="space-y-1">
+                                    <!-- Dynamic logs lists from javascript -->
+                                </div>
+                            </div>
+
+                            <div id="backup-restore-row" class="glass-panel p-6 rounded-2xl space-y-4">
+                                <h3 class="text-xs font-bold text-slate-200 uppercase tracking-widest border-b border-slate-900 pb-2">Database Backups</h3>
+                                <p class="text-[10px] text-slate-500 leading-normal">Retrieve or recover backups of local profiles, settings, and simulator data variables.</p>
+                                <div class="flex flex-wrap gap-2 text-xs pt-2">
+                                    <button id="btn-backup-system" class="btn-secondary font-bold py-2 px-4 rounded-xl flex-1 text-center">Export Backup JSON</button>
+                                    <label class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 font-bold py-2 px-4 rounded-xl cursor-pointer flex-1 text-center">
+                                        Import Recovery File
+                                        <input id="restore-file-upload" type="file" accept=".json" class="hidden">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- OVERLAY MODAL FOR DATA ENTRY ACTION ITEMS -->
+    <!-- ============================================ -->
+    <div id="expense-entry-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl p-5 space-y-4 modal-content-box">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 id="modal-headline" class="text-sm font-bold text-white">Record Line Expense Entry</h3>
+                <button onclick="closeExpenseModal()" class="text-slate-500 hover:text-slate-300 transition-colors text-sm"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form class="space-y-3 text-xs">
+                <input type="hidden" id="form-expense-id">
+                <div>
+                    <label class="block text-slate-400 mb-1">Item Label / Vendor Target</label>
+                    <input id="form-title" type="text" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-slate-400 mb-1">Category Classification Nodes</label>
+                    <select id="form-category" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-200 focus:outline-none">
+                        <!-- Dynamic Options Loaded programmatically based on targeted industry -->
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-400 mb-1">Financial Quantum (Valuation)</label>
+                        <input id="form-amount" type="number" required min="1" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">Logging Date Marker</label>
+                        <input id="form-date" type="date" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-200 focus:outline-none">
+                    </div>
+                </div>
+                <div class="pt-2 flex justify-end space-x-2">
+                    <button type="button" onclick="closeExpenseModal()" class="bg-slate-950 text-slate-400 px-4 py-2 rounded-xl border border-slate-800 hover:bg-slate-900 transition-all">Cancel</button>
+                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2 rounded-xl shadow-md transition-all">Commit Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Platform Application bootstrap script import -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

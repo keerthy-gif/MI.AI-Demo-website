@@ -1,0 +1,239 @@
+/* ========================================================
+   AUTHENTICATION CARD & ROUTE ACCESS PANELS
+   ======================================================== */
+.auth-overlay {
+    background-color: var(--bg-main);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.auth-card {
+    border-radius: 24px;
+    width: 100%;
+    max-width: 440px;
+    border: 1px solid var(--border-color);
+}
+
+/* ========================================================
+   SIDEBAR & NAVIGATION BAR
+   ======================================================== */
+aside {
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
+}
+
+aside.collapsed {
+    width: 80px;
+}
+
+aside.collapsed .brand-text,
+aside.collapsed .nav-text,
+aside.collapsed .sidebar-profile-details {
+    display: none;
+}
+
+aside.collapsed .nav-button {
+    justify-content: center;
+    padding: 10px 0;
+}
+
+.nav-button {
+    border-left: 4px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.nav-button.active {
+    border-left-color: var(--color-primary);
+    background: rgba(var(--color-primary-rgb), 0.1);
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* ========================================================
+   CHATGPT-LIKE ASSISTANT UI
+   ======================================================== */
+.chat-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-height: 600px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.chat-vault {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    background-color: rgba(var(--bg-main), 0.3);
+}
+
+.chat-bubble {
+    max-width: 82%;
+    padding: 1rem 1.25rem;
+    border-radius: 18px;
+    line-height: 1.5;
+    font-size: 0.85rem;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+}
+
+.chat-bubble.assistant {
+    background-color: var(--bg-sidebar);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-top-left-radius: 4px;
+    align-self: flex-start;
+}
+
+.chat-bubble.user {
+    background: linear-gradient(135deg, var(--color-primary) 0%, #4f46e5 100%);
+    color: #ffffff;
+    border-top-right-radius: 4px;
+    align-self: flex-end;
+}
+
+.chat-bubble .timestamp {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    text-align: right;
+}
+
+.chat-bubble.user .timestamp {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Suggested prompt tags */
+.suggested-tag {
+    background-color: rgba(var(--color-primary-rgb), 0.08);
+    border: 1px solid rgba(var(--color-primary-rgb), 0.15);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.suggested-tag:hover {
+    background-color: rgba(var(--color-primary-rgb), 0.15);
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+}
+
+/* ========================================================
+   MODAL DIALOGS
+   ======================================================== */
+.modal-overlay {
+    background-color: rgba(6, 9, 19, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    transition: opacity 0.3s ease;
+}
+
+.modal-content-box {
+    background-color: var(--bg-sidebar);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    box-shadow: var(--shadow-premium);
+    transform: scale(0.95);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-overlay:not(.hidden) .modal-content-box {
+    transform: scale(1);
+}
+
+/* ========================================================
+   BUTTONS AND CONTROLS
+   ======================================================== */
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, #4f46e5 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.3);
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 6px 20px 0 rgba(99, 102, 241, 0.4);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-card-hover);
+    border-color: var(--text-secondary);
+}
+
+/* Inputs and Forms */
+input, select, textarea {
+    background-color: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+:root.light input, :root.light select, :root.light textarea {
+    background-color: #ffffff;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
+}
+
+/* Switch styling for Light/Dark Mode toggle */
+.theme-switch-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+}
+
+.theme-switch-btn:hover {
+    background: var(--bg-card-hover);
+    color: var(--color-primary);
+    transform: rotate(15deg);
+}
+
+/* ========================================================
+   ONBOARDING TOUR WIDGETS
+   ======================================================== */
+.onboarding-card {
+    border-radius: 20px;
+    border: 2px solid var(--color-primary);
+    box-shadow: var(--shadow-premium);
+    z-index: 1010;
+}
+
+/* ========================================================
+   GAMIFIED WIDGETS & BADGES
+   ======================================================== */
+.achievement-badge {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0.02) 100%);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.achievement-badge:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+}
